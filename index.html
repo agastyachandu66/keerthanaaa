@@ -741,7 +741,10 @@
 })();
 </script>
 <body>
-
+<!-- BACKGROUND SONG -->
+ <audio id="bgMusic" autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
 <!-- ══ PREMIUM BACKGROUND LAYERS ══ -->
 <div class="bg-gradient-base"></div>
 <div class="bg-noise"></div>
@@ -1358,6 +1361,34 @@ function revealMedia(card) {
     }
   }
 }
+const bgMusic = document.getElementById('bgMusic');
+
+// Start music after first user interaction
+document.addEventListener('click', () => {
+    bgMusic.play().catch(() => {});
+}, { once: true });
+
+document.querySelectorAll('video').forEach(video => {
+
+    video.addEventListener('play', () => {
+        bgMusic.pause();
+    });
+
+    video.addEventListener('pause', () => {
+        const anyPlaying = [...document.querySelectorAll('video')]
+            .some(v => !v.paused && !v.ended);
+
+        if (!anyPlaying) {
+            bgMusic.play();
+        }
+    });
+
+    video.addEventListener('ended', () => {
+        bgMusic.play();
+    });
+
+});
+
 </script>
 </body>
 </html>
